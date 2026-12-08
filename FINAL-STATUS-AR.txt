@@ -1,0 +1,18 @@
+تقرير الاستكمال — وكيل Alameeere
+=================================
+تم تنفيذ تعديلات فعلية على السورس:
+1) MainActivity: إضافة دورة tool-calling متوافقة مع OpenAI Chat Completions؛ يرسل مخططات Tools، ينفذ tool_calls عبر Tools.run، يعيد النتائج للموديل، ويكرر الدورة حتى 8 خطوات مع حفظ حالة المهمة.
+2) GitHub: استكمال قراءة سجلات Actions من ZIP وعرض النص داخل رد الأداة بدلاً من الاكتفاء بحفظ الأرشيف.
+3) GitHub Artifacts: تنزيل الأرشيف واستخراج الملفات بأمان نسبي مع منع مسارات traversal، وإرجاع مسار APK إذا وجد.
+4) GitHub Actions: إعداد JDK 17 وGradle 8.7 وAndroid SDK 35 وBuild Tools 35، ثم assembleDebug ورفع APK كـArtifact.
+5) إضافة gradlew.bat مبدئي وتعليمات حالة Wrapper.
+
+قيود لم تُحسم ولا يجوز وصف الحزمة بأنها مكتملة 100%:
+- gradle-wrapper.jar الرسمي غير موجود في بيئة العمل، ولا يمكن إنشاء الملف الرسمي يدوياً أو تنزيله بسبب عدم توفر DNS/اتصال خارجي. يقوم workflow بتوليد Wrapper الرسمي داخل GitHub Actions باستخدام Gradle 8.7 قبل البناء؛ هذا لا يجعل الأرشيف الحالي حاوياً مسبقاً على wrapper.jar.
+- لم يمكن تشغيل Android Gradle Build أو تثبيت APK هنا لعدم وجود Android SDK/Gradle وعدم توفر الإنترنت.
+- تخزين GitHub/API tokens في Store يحتاج ترقية فعلية إلى Android Keystore/EncryptedSharedPreferences قبل الإصدار الإنتاجي؛ لا تستخدم هذه النسخة لتخزين مفاتيح حساسة على جهاز غير موثوق.
+- tool calling يتطلب مزوداً وموديل يدعمان OpenAI-compatible tool_calls. بعض مزودي Kilo/النماذج قد لا يدعمون الأدوات أو قد يرفضون مخططاً معيناً.
+- لم يتم اختبار APK على Android 8/أجهزة فعلية.
+
+التحقق المحلي المنفذ: ملفات XML قابلة للتحليل. لم يتم الادعاء بنجاح تجميع Java أو بناء APK.
+خطوة التحقق المطلوبة بعد رفع المستودع: GitHub > Actions > Build Alameeere Agent APK. لا تعتمد الإصدار إلا إذا نجح assembleDebug وظهر Artifact.

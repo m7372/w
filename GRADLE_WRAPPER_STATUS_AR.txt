@@ -1,0 +1,9 @@
+حالة Gradle Wrapper
+-------------------
+إعداد التوزيعة مثبت على Gradle 8.7 في gradle/wrapper/gradle-wrapper.properties.
+لا يحتوي هذا الأرشيف على gradle-wrapper.jar الرسمي لأن بيئة الإنشاء لم تتمكن من تنزيل التوزيعة الرسمية.
+لذلك لا يُدّعى أن ./gradlew الحالي هو Wrapper القياسي المستقل.
+Workflow الخاص بـ GitHub Actions يثبت Gradle 8.7 عبر setup-gradle ثم يولّد Wrapper الرسمي قبل البناء.
+لإنتاج Wrapper قياسي محلياً بعد تثبيت Gradle 8.7:
+  gradle wrapper --gradle-version 8.7 --distribution-type bin
+سيُنشأ gradle/wrapper/gradle-wrapper.jar وملفا gradlew وgradlew.bat القياسيان.
