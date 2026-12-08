@@ -1,6 +1,12 @@
 package com.nadir.agent;
 import org.json.*; import java.io.*; import java.net.*; import android.util.Base64; import java.util.zip.*;
 final class GitHub {
+ static String errText(Throwable t){
+   if(t==null)return "خطأ غير معروف";
+   String m=t.getMessage();
+   if(m==null||m.trim().isEmpty())m=t.getClass().getSimpleName();
+   return m;
+ }
  private final Store s; GitHub(Store st){s=st;}
  private JSONObject req(String method,String path,JSONObject body)throws Exception{String token=s.token();if(token.isEmpty())throw new Exception("اربط حساب GitHub أولاً");HttpURLConnection c=(HttpURLConnection)new URL("https://api.github.com"+path).openConnection();c.setRequestMethod(method);c.setConnectTimeout(15000);c.setReadTimeout(30000);c.setRequestProperty("Authorization","Bearer "+token);c.setRequestProperty("Accept","application/vnd.github+json");c.setRequestProperty("X-GitHub-Api-Version","2022-11-28");if(body!=null){c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");c.getOutputStream().write(body.toString().getBytes("UTF-8"));}InputStream in=c.getResponseCode()<400?c.getInputStream():c.getErrorStream();ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] x=new byte[8192];int n;while((n=in.read(x))>0)b.write(x,0,n);String t=new String(b.toByteArray(),"UTF-8");if(c.getResponseCode()>=400)throw new Exception("GitHub HTTP "+c.getResponseCode()+": "+t);return t.startsWith("[")?new JSONObject().put("items",new JSONArray(t)):new JSONObject(t);}
  JSONObject me()throws Exception{return req("GET","/user",null);} JSONArray repos(int n)throws Exception{return req("GET","/user/repos?per_page="+n+"&sort=updated",null).optJSONArray("items");}

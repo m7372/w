@@ -281,7 +281,7 @@ final class OnboardingScreen {
                             return;
                         }
                         s.setLogin(l);
-                        main.showMain();
+                        main.onboardingDone();
                     }
                 });
             }
