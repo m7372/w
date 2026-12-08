@@ -41,8 +41,7 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Verify Android SDK
         run: |
@@ -51,7 +50,8 @@ jobs:
           test -d "$ANDROID_HOME/build-tools/35.0.0"
 
       - name: Build Debug APK
-        run: ./gradlew --no-daemon clean assembleDebug
+        run: |
+          ./gradlew --no-daemon clean assembleDebug
 
       - name: Verify APK
         run: |
